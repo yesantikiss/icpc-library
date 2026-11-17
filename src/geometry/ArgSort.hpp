@@ -1,4 +1,4 @@
-// 整数座標の偏角ソートの比較 (atan2 の順, (-π, π]. 原点は偏角 0 扱い)
+// 整数座標の偏角ソートの比較 (atan2 と同じ順. 原点は x 軸の正の側と同じ扱い)
 bool arg_less(complex<ll> a, complex<ll> b) {
    auto h = [](complex<ll> p) { return p.imag() < 0 ? -1 : p.imag() == 0 && p.real() >= 0 ? 0 : 1; };
    if(h(a) != h(b)) return h(a) < h(b);
