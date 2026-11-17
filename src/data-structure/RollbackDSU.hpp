@@ -1,6 +1,6 @@
 struct RollbackDSU {
-   V<ll> p;            // 根なら -size, それ以外は親
-   V<pair<ll, ll>> h;  // 書き換える前の (位置, 値)
+   v<ll> p;            // 根なら -size, それ以外は親
+   v<pair<ll, ll>> h;  // 書き換える前の (位置, 値)
    RollbackDSU(ll n) : p(n, -1) {}
    ll leader(ll x) { return p[x] < 0 ? x : leader(p[x]); }
    bool same(ll a, ll b) { return leader(a) == leader(b); }
@@ -16,14 +16,14 @@ struct RollbackDSU {
       return true;
    }
    void undo() {  // 直前の merge を取り消す
-      rep(k, 0, 2) {
-         auto [i, v] = h.back();
+      rep(k, 2) {
+         auto [i, w] = h.back();
          h.pop_back();
-         p[i] = v;
+         p[i] = w;
       }
    }
-   ll snapshot() { return sz(h); }
+   ll snapshot() { return ssize(h); }
    void rollback(ll s) {
-      while(sz(h) > s) undo();
+      while(ssize(h) > s) undo();
    }
 };

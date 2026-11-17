@@ -22,7 +22,7 @@ array<ll, 3> extgcd(ll a, ll b) {
     array<ll, 3> A = {1, 0, a}, B = {0, 1, b};
     while(B[2]) {
         ll q = A[2] / B[2];
-        rep(i, 0, 3) A[i] -= B[i] * q;
+        rep(i, 3) A[i] -= B[i] * q;
         swap(A, B);
     }
     return A;

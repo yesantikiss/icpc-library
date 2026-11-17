@@ -9,13 +9,13 @@ int main() {
    cin >> N;
    const ll M = 1000;
    PrefixSum2D S(M, M);
-   rep(i, 0, N) {
+   rep(i, N) {
       ll x1, y1, x2, y2;
       cin >> x1 >> y1 >> x2 >> y2;
       S.add(y1, x1, y2, x2, 1);
    }
    S.build();
    ll ans = 0;
-   rep(y, 0, M) rep(x, 0, M) chmax(ans, S.get(y, x));
+   rep(y, M) rep(x, M) chmax(ans, S.get(y, x));
    cout << ans << '\n';
 }

@@ -14,7 +14,7 @@ documentation_of: //src/FPS/FFT.hpp
     - $f(x) := a[0] + a[1]x + \dots + a[n - 1]x^{n - 1},\ \omega := e^{i\frac{\tau}{n}}$ としたとき，列 $[f(\omega^0), f(\omega^1), \dots, f(\omega^{n-1})]$ を返す．
     - **bit reversal 順ではないことに注意**
 - `vector<mm> conv(vector<mm> a, vector<mm> b)`：数列 $a, b$ の畳み込みを行う．
-    - $c[k] := \sum_{i + j = k}a[i] \times b[j]$ で定義される，長さ $\text{sz}(a) + \text{sz}(b) - 1$ の数列 $c$ を返す．
+    - $c[k] := \sum_{i + j = k}a[i] \times b[j]$ で定義される，長さ $\text{size}(a) + \text{size}(b) - 1$ の数列 $c$ を返す．
 
 $O(n \log n)$ 時間
 

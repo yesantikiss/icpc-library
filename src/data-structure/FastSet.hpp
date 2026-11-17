@@ -2,29 +2,29 @@
 const u64 B = 64;
 struct FastSet {
    u64 n;
-   V<V<u64>> a;
+   v<v<u64>> a;
    FastSet(u64 n_) : n(n_) {
       do a.emplace_back(n_ = (n_ + B - 1) / B);
       while(n_ > 1);
    }
    // bool operator[](ll i) const { return a[0][i / B] >> (i % B) & 1; }
    void set(ll i) {
-      each(v, a) {
-         v[i / B] |= 1ULL << (i % B);
+      foreach(w, a) {
+         w[i / B] |= 1ULL << (i % B);
          i /= B;
       }
    }
    void reset(ll i) {
-      each(v, a) {
-         v[i / B] &= ~(1ULL << (i % B));
-         if(v[i / B]) break;
+      foreach(w, a) {
+         w[i / B] &= ~(1ULL << (i % B));
+         if(w[i / B]) break;
          i /= B;
       }
    }
    ll next(ll i) {  // i を超える最⼩の要素
-      rep(h, 0, sz(a)) {
+      rep(h, ssize(a)) {
          i++;
-         if(i / B >= sz(a[h])) break;
+         if(i / B >= ssize(a[h])) break;
          u64 d = a[h][i / B] >> (i % B);
          if(d) {
             i += countr_zero(d);
@@ -36,7 +36,7 @@ struct FastSet {
       return n;
    }
    ll prev(ll i) {  // i より小さい最⼤の要素
-      rep(h, 0, sz(a)) {
+      rep(h, ssize(a)) {
          i--;
          if(i < 0) break;
          u64 d = a[h][i / B] << (~i % B);

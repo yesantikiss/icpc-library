@@ -1,5 +1,5 @@
 // using u64 = uint64_t;
-const u64 mod = INF;
+const u64 mod = (1ULL << 61) - 1;
 u64 add(u64 a, u64 b) {
    a += b;
    if(a >= mod) a -= mod;
@@ -12,9 +12,9 @@ u64 mul(u64 a, u64 b) {
 const u64 r = random_device{}();
 struct RH {
    ll n;
-   V<u64> hs, pw;
-   RH(string s) : n(sz(s)), hs(n + 1), pw(n + 1, 1) {
-      rep(i, 0, n) {
+   v<u64> hs, pw;
+   RH(string s) : n(ssize(s)), hs(n + 1), pw(n + 1, 1) {
+      rep(i, n) {
          pw[i + 1] = mul(pw[i], r);
          hs[i + 1] = add(mul(hs[i], r), s[i]);
       }

@@ -1,9 +1,9 @@
 struct BIT {
-   V<ll> a;
+   v<ll> a;
    BIT(ll n) : a(n + 1) {}
    void add(ll i, ll x) {  // A[i] += x
       i++;
-      while(i < sz(a)) {
+      while(i < ssize(a)) {
          a[i] += x;
          i += i & -i;
       }

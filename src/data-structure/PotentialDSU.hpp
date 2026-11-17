@@ -1,5 +1,5 @@
 struct PotentialDSU {
-   V<ll> p, d;  // p: 根なら -size, d[x] = pot[x] - pot[p[x]]
+   v<ll> p, d;  // p: 根なら -size, d[x] = pot[x] - pot[p[x]]
    PotentialDSU(ll n) : p(n, -1), d(n) {}
    ll leader(ll x) {
       if(p[x] < 0) return x;

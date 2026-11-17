@@ -9,7 +9,7 @@ int main() {
    auto s = T + '$' + S;
    auto kmp = KMP(s);
 
-   rep(i, sz(s) - sz(S), sz(s)) {
-      if(kmp[i] == sz(T)) cout << i - sz(T) * 2 << '\n';
+   for(ll i = ssize(s) - ssize(S); i < ssize(s); i++) {
+      if(kmp[i] == ssize(T)) cout << i - ssize(T) * 2 << '\n';
    }
 }

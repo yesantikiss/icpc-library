@@ -6,8 +6,8 @@ using i128 = __int128_t;
 int main() {
    const auto abs = [](i128 x) { return x < 0 ? -x : x; };
    mt19937_64 rnd;
-   rep(shift, 1, 64) {
-      rep(i, 0, (ll)5e4) {
+   for(ll shift = 1; shift < 64; shift++) {
+      rep(i, (ll)5e4) {
          ll a = rnd() >> shift;
          ll b = rnd() >> shift;
          const ll g = gcd(a, b);

@@ -3,8 +3,8 @@
 // 偶数長の回文を含めて直径を知るには，N+1 個の $ を挿入して 1 を引く
 // $a$a$a$b$a$a$a$ -> 123432181234321
 auto manacher(string s) {
-   ll n = sz(s), i = 0, j = 0;
-   V<ll> r(n);
+   ll n = ssize(s), i = 0, j = 0;
+   v<ll> r(n);
    while(i < n) {
       while(i >= j && i + j < n && s[i - j] == s[i + j]) j++;
       r[i] = j;

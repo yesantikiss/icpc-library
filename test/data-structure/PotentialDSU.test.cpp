@@ -11,16 +11,16 @@ int main() {
    cin >> N >> Q;
    PotentialDSU uf(N);
    while(Q--) {
-      ll t, u, v;
-      cin >> t >> u >> v;
+      ll t, u, w;
+      cin >> t >> u >> w;
       if(t == 0) {
          ll x;
          cin >> x;
          // a_u = a_v + x
-         if(uf.same(u, v)) cout << (norm(uf.diff(v, u)) == x) << '\n';
-         else cout << 1 << '\n', uf.merge(v, u, x);
+         if(uf.same(u, w)) cout << (norm(uf.diff(w, u)) == x) << '\n';
+         else cout << 1 << '\n', uf.merge(w, u, x);
       } else {
-         if(uf.same(u, v)) cout << norm(uf.diff(v, u)) << '\n';
+         if(uf.same(u, w)) cout << norm(uf.diff(w, u)) << '\n';
          else cout << -1 << '\n';
       }
    }

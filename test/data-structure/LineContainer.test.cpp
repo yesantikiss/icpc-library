@@ -11,7 +11,7 @@ int main() {
    LineContainer cht;
    auto add = [&](ll a, ll b) { cht.add(-a, -b); };
 
-   rep(i, 0, N) {
+   rep(i, N) {
       ll a, b;
       cin >> a >> b;
       add(a, b);

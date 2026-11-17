@@ -4,7 +4,7 @@ auto golden(double l, double r, auto f) {
    const double p = numbers::phi - 1;
    double r2 = lerp(l, r, p);
    auto fr = f(r2);
-   rep(i, 0, 80) {  // phi^80 = 5e16
+   rep(i, 80) {  // phi^80 = 5e16
       double l2 = lerp(r, l, p);
       auto fl = f(l2);
       // maximize

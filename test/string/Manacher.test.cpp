@@ -6,11 +6,11 @@ int main() {
    cin.tie(0)->sync_with_stdio(0);
    string S;
    cin >> S;
-   const ll N = sz(S);
+   const ll N = ssize(S);
    string T(N * 2 + 1, '$');
-   rep(i, 0, N) T[i * 2 + 1] = S[i];
+   rep(i, N) T[i * 2 + 1] = S[i];
    auto r = manacher(T);
-   rep(i, 1, N * 2) {
+   for(ll i = 1; i < N * 2; i++) {
       if(i & 1) cout << r[i] - 1 << " \n"[i + 1 == N * 2];
       else cout << r[i] - 1 << ' ';
    }

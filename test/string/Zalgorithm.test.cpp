@@ -7,5 +7,5 @@ int main() {
    string S;
    cin >> S;
    auto z = Z(S);
-   rep(i, 0, sz(S)) cout << z[i] << " \n"[i + 1 == sz(S)];
+   rep(i, ssize(S)) cout << z[i] << " \n"[i + 1 == ssize(S)];
 }

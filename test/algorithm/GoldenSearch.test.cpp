@@ -25,7 +25,7 @@ int main() {
    mt19937_64 rnd(0x8f3f73b5cf1c9ade);
    auto unit = [&] { return (rnd() >> 11) * 0x1p-53; };
 
-   rep(iteration, 0, 20000) {
+   rep(iteration, 20000) {
       double center = (2 * unit() - 1) * 1e6;
       double width = pow(10.0, 9 * unit() - 3);
       double l = center - width / 2;
@@ -51,7 +51,7 @@ int main() {
    verify_unique_maximum(-large, large, 0, [=](double x) { return -abs(x / large); });
 
    // A non-strict maximum may be attained on an interval.
-   rep(iteration, 0, 5000) {
+   rep(iteration, 5000) {
       double l = (2 * unit() - 1) * 1e4;
       double r = l + pow(10.0, 6 * unit() - 2);
       double plateau_l = lerp(l, r, unit() * 0.4);

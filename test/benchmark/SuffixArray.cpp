@@ -8,9 +8,9 @@ int main() {
    const ll N = 1 << 20;
    constexpr ll T = 10;
    string S(N, 0);
-   rep(i, 0, N) S[i] = rnd() % 26 + 'A';
+   rep(i, N) S[i] = rnd() % 26 + 'A';
    double my_time = 0, acl_time = 0;
-   rep(_, 0, T) {
+   rep(_, T) {
       {
          auto s = steady_clock::now();
          auto [sa, lcp] = SA(S);

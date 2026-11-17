@@ -16,7 +16,7 @@ documentation_of: //src/FPS/FFT_fast.hpp
     - **`fft()` 後の配列は bit reversal 順になっていることに注意．**例えば $n = 16$ のとき，$(0101)_2 = 5$ の bit 順を反転させると $(1010)_2 = 10$ であるから，$f(\omega^5)$ の値は $a[10]$ に入っている．
 - `void ifft(vector<mm>& a)`：`fft()` の逆変換を行う
 - `vector<mm> conv(vector<mm> a, vector<mm> b)`：数列 $a, b$ の畳み込みを行う
-    - $c[k] := \sum_{i + j = k}a[i] \times b[j]$ で定義される，長さ $\text{sz}(a) + \text{sz}(b) - 1$ の数列 $c$ を返す．
+    - $c[k] := \sum_{i + j = k}a[i] \times b[j]$ で定義される，長さ $\text{size}(a) + \text{size}(b) - 1$ の数列 $c$ を返す．
 
 $O(n \log n)$ 時間
 

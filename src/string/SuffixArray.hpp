@@ -4,22 +4,23 @@
 // O(n log n) time
 auto SA(auto s) {  // string or vector
    // assert(s.size() >= 1);
-   ll n = sz(s);
-   V<ll> sa(n), r(n + 1), x(n), y(n + 1), c(n + 1);
-   rep(i, 0, n) sa[i] = i;
+   ll n = ssize(s);
+   v<ll> sa(n), r(n + 1), x(n), y(n + 1), c(n + 1);
+   rep(i, n) sa[i] = i;
    ranges::sort(sa, {}, [&](ll i) { return s[i]; });
    r[sa[0]] = 1;
-   rep(i, 1, n) r[sa[i]] = r[sa[i - 1]] + (s[sa[i - 1]] != s[sa[i]]);
+   for(ll i = 1; i < n; i++) r[sa[i]] = r[sa[i - 1]] + (s[sa[i - 1]] != s[sa[i]]);
    for(ll k = 1; k < n && r[sa.back()] < n; k *= 2) {
       ll p = 0;
-      rep(i, n - k, n) x[p++] = i;
-      each(i, sa) if(i >= k) x[p++] = i - k;
+      for(ll i = n - k; i < n; i++) x[p++] = i;
+      foreach(i, sa)
+         if(i >= k) x[p++] = i - k;
       ranges::fill(c, 0);
-      each(i, x) c[r[i]]++;
-      rep(i, 0, n) c[i + 1] += c[i];
-      each(i, x | views::reverse) sa[--c[r[i]]] = i;
+      foreach(i, x) c[r[i]]++;
+      rep(i, n) c[i + 1] += c[i];
+      foreach(i, x | views::reverse) sa[--c[r[i]]] = i;
       y[sa[0]] = 1;
-      rep(i, 1, n) {
+      for(ll i = 1; i < n; i++) {
          ll a = sa[i - 1], b = sa[i];
          y[b] = y[a] + (r[a] != r[b] || r[min(a + k, n)] != r[min(b + k, n)]);
       }
@@ -28,7 +29,7 @@ auto SA(auto s) {  // string or vector
    // if you need lcp array
    x.pop_back();
    ll h = 0;
-   rep(i, 0, n) {
+   rep(i, n) {
       ll p = r[i] - 1;
       if(p == n - 1) {
          h = 0;

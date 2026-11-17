@@ -10,7 +10,7 @@ int main() {
    string S;
    cin >> S;
    FastSet s(N);
-   rep(i, 0, N) if(S[i] == '1') s.set(i);
+   rep(i, N) if(S[i] == '1') s.set(i);
    while(Q--) {
       ll c, k;
       cin >> c >> k;
