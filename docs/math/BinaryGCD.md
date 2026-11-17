@@ -7,5 +7,5 @@ documentation_of: //src/math/BinaryGCD.hpp
 
 ## 使い方
 
-- `u64 binary_gcd(u64 x, u64 y)`：$x$ と $y$ の最大公約数を計算する．
+- `ull binary_gcd(ull x, ull y)`：$x$ と $y$ の最大公約数を計算する．
     - $O(\log(x + y))$ 時間

@@ -6,12 +6,14 @@ documentation_of: //src/string/RollingHash.hpp
 
 ## 使い方
 
-- `RH rh(string s)`：文字列 $s$ に対する Rolling Hash を準備する
+- `RH rh(s)`：列 $s$ に対する Rolling Hash を準備する．$s$ は `string` でも `vl` でもよい (`vl` の要素は $0$ 以上 $2^{61}-1$ 未満)
     - $O(n)$ 時間
-- `u64 rh.get(ll l, ll r)`：$s[l:r]$ の hash を求める
-    - mod を $P := 2^{61}-1$ とし，基数 $r$ を $[0, P)$ からランダムに選ぶ
-    - このとき，長さ $n$ の文字列 $s$ の hash は $(s[0] r^{n-1} + s[1] r^{n-2} + \dots + s[n-1] r^0) \bmod P$ で計算される
+- `ull rh.get(ll l, ll r)`：$s[l:r]$ の hash を求める
+    - mod を $P := 2^{61}-1$ とし，基数 $B$ をランダムに選ぶ
+    - このとき，長さ $n$ の文字列 $s$ の hash は $(s[0] B^{n-1} + s[1] B^{n-2} + \dots + s[n-1] B^0) \bmod P$ で計算される
     - $O(1)$ 時間
+
+- 全部の `RH` で同じ基数 `RH::B` を使うので，別の列どうしのハッシュも比べられる
 
 ## 使い方 (応用編)
 
