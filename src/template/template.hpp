@@ -12,6 +12,7 @@ template<class T, class U> bool chmin(T& a, U b) { return a > b ? a = b, 1 : 0; 
 #define popcount __builtin_popcountll
 template<class T> using v = vector<T>;
 template<class T> using vv = v<v<T>>;
+template<class T> using vvv = vv<v<T>>;
 using vl = v<ll>;
 using vvl = vv<ll>;
 const ll inf = 4e18;
