@@ -341,9 +341,6 @@ jobs:
           destination: _jekyll
           write-summary: true
 
-      - name: Set up Pages
-        uses: actions/configure-pages@v5
-
       - name: Build documentation with Jekyll
         uses: actions/jekyll-build-pages@v1
         with:
@@ -433,7 +430,7 @@ jobs:
           DIR=$(mktemp -d)
           tar -xzf site-output.tar.gz -C "$DIR"
           git clean -dfx
-          git switch gh-pages
+          git switch gh-pages || git switch --orphan gh-pages
           git rm -rf --ignore-unmatch .
           cp -R "$DIR"/. .
           git add -- .
