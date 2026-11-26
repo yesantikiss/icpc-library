@@ -10,14 +10,14 @@ documentation_of: //src/modint/BarrettReduction.hpp
 
 - `Barrett br(mod)`：Barrett Reduction を準備する．
     - 制約：`mod < 2^32`
-- `u64 br.mul(u64 a, u64 b)`：`a * b % mod` を計算する．
+- `ull br.mul(ull a, ull b)`：`a * b % mod` を計算する．
     - 制約：`a * b < 2^64`
 
 ## 仕組み
 
 - 整数部 64 bit，小数部 64 bit の固定小数点数で商を計算する．
 - `im` には `1.0 / mod` の小数部 64 bit が書かれている．
-- `u64 x = ((__uint128_t)a * im) >> 64;` で商を計算している．
+- `ull x = ((__uint128_t)a * im) >> 64;` で商を計算している．
 
 ## 余談
 

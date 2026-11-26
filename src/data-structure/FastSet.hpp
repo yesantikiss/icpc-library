@@ -1,9 +1,8 @@
-// using u64 = uint64_t;
-const u64 B = 64;
+const ull B = 64;
 struct FastSet {
-   u64 n;
-   v<v<u64>> a;
-   FastSet(u64 n_) : n(n_) {
+   ull n;
+   v<v<ull>> a;
+   FastSet(ull n_) : n(n_) {
       do a.emplace_back(n_ = (n_ + B - 1) / B);
       while(n_ > 1);
    }
@@ -25,7 +24,7 @@ struct FastSet {
       rep(h, ssize(a)) {
          i++;
          if(i / B >= ssize(a[h])) break;
-         u64 d = a[h][i / B] >> (i % B);
+         ull d = a[h][i / B] >> (i % B);
          if(d) {
             i += countr_zero(d);
             while(h--) i = i * B + countr_zero(a[h][i]);
@@ -39,7 +38,7 @@ struct FastSet {
       rep(h, ssize(a)) {
          i--;
          if(i < 0) break;
-         u64 d = a[h][i / B] << (~i % B);
+         ull d = a[h][i / B] << (~i % B);
          if(d) {
             i -= countl_zero(d);
             while(h--) i = i * B + __lg(a[h][i]);
