@@ -395,9 +395,10 @@ g++ <span class="token parameter variable">-dD</span> <span class="token paramet
         <h2 id="settings.sh">settings.sh</h2>
     </div>
     <div class="content content-sh">
-    <pre><code><span class="token comment"># CLion の設定</span>
-Settings → Build → CMake → Reload CMake Project
-add_compile_options<span class="token punctuation">(</span>-D_GLIBCXX_DEBUG<span class="token punctuation">)</span>
+    <pre><code><span class="token comment"># コンパイル (ジャッジは g++ -x c++ -g -O2 -std=gnu++20 -static)</span>
+<span class="token builtin class-name">alias</span> <span class="token assign-left variable">g</span><span class="token operator">=</span><span class="token string">'g++ -std=gnu++20 -O2 -Wall -g -D_GLIBCXX_DEBUG -fsanitize=address,undefined'</span>
+<span class="token builtin class-name">ulimit</span> <span class="token parameter variable">-s</span> unlimited  <span class="token comment"># 深い再帰で落ちないように</span>
+<span class="token comment"># 使い方: g a.cpp &amp;&amp; ./a.out &lt; in</span>
 <span class="token comment"># Caps Lock を Ctrl に変更</span>
 setxkbmap <span class="token parameter variable">-option</span> ctrl:nocaps
 </code></pre>
