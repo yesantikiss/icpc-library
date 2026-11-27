@@ -257,6 +257,7 @@ mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
             
     <li><a class="section" href="#template">template</a></li>
     <ol>
+    <li><a href="#StressTest.hpp">StressTest.hpp</a></li>
     <li><a href="#hash.sh">hash.sh</a></li>
     <li><a href="#settings.sh">settings.sh</a></li>
     <li><a href="#template.hpp">template.hpp</a></li>
@@ -341,6 +342,44 @@ mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
 
     
     <h2 class="section" id="template">template</h2>
+
+    <div class="filename">
+        <h2 id="StressTest.hpp">StressTest.hpp</h2>
+        md5: d40be4
+
+    </div>
+    <div class="content content-hpp">
+    <pre><code><span class="token comment">// ランダムテスト: g -DSTRESS a.cpp &amp;&amp; ./a.out (外せばふつうの提出)</span>
+<span class="token comment">// 正解が何通りもある問題は != の代わりに check(n, a, solve(n, a)) で判定</span>
+<span class="token comment">// グローバル変数はケースごとに初期化する</span>
+ll <span class="token function">solve</span><span class="token punctuation">(</span>ll n<span class="token punctuation">,</span> vl a<span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword">return</span> <span class="token number">0</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+ll <span class="token function">guchoku</span><span class="token punctuation">(</span>ll n<span class="token punctuation">,</span> vl a<span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword">return</span> <span class="token number">0</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+<span class="token keyword">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">ifdef</span> <span class="token expression">STRESS</span></span>
+   mt19937 <span class="token function">rng</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+   <span class="token function">rep</span><span class="token punctuation">(</span>k<span class="token punctuation">,</span> <span class="token number">100000</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+      ll n <span class="token operator">=</span> <span class="token function">rng</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">8</span> <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">;</span>
+      vl <span class="token function">a</span><span class="token punctuation">(</span>n<span class="token punctuation">)</span><span class="token punctuation">;</span>
+      <span class="token function">foreach</span><span class="token punctuation">(</span>x<span class="token punctuation">,</span> a<span class="token punctuation">)</span> x <span class="token operator">=</span> <span class="token function">rng</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">10</span> <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">;</span>
+      <span class="token comment">// 木: for(ll i = 1; i &lt; n; i++) p[i] = rng() % i;</span>
+      <span class="token keyword">if</span><span class="token punctuation">(</span><span class="token function">solve</span><span class="token punctuation">(</span>n<span class="token punctuation">,</span> a<span class="token punctuation">)</span> <span class="token operator">!=</span> <span class="token function">guchoku</span><span class="token punctuation">(</span>n<span class="token punctuation">,</span> a<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+         cerr <span class="token operator">&lt;&lt;</span> n <span class="token operator">&lt;&lt;</span> <span class="token string">"\n"</span><span class="token punctuation">;</span>
+         <span class="token function">foreach</span><span class="token punctuation">(</span>x<span class="token punctuation">,</span> a<span class="token punctuation">)</span> cerr <span class="token operator">&lt;&lt;</span> x <span class="token operator">&lt;&lt;</span> <span class="token string">" "</span><span class="token punctuation">;</span>
+         cerr <span class="token operator">&lt;&lt;</span> <span class="token string">"\n"</span> <span class="token operator">&lt;&lt;</span> <span class="token function">solve</span><span class="token punctuation">(</span>n<span class="token punctuation">,</span> a<span class="token punctuation">)</span> <span class="token operator">&lt;&lt;</span> <span class="token string">" "</span> <span class="token operator">&lt;&lt;</span> <span class="token function">guchoku</span><span class="token punctuation">(</span>n<span class="token punctuation">,</span> a<span class="token punctuation">)</span> <span class="token operator">&lt;&lt;</span> <span class="token string">"\n"</span><span class="token punctuation">;</span>
+         <span class="token keyword">return</span> <span class="token number">1</span><span class="token punctuation">;</span>
+      <span class="token punctuation">}</span>
+   <span class="token punctuation">}</span>
+   cerr <span class="token operator">&lt;&lt;</span> <span class="token string">"ok\n"</span><span class="token punctuation">;</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">else</span></span>
+   ll n<span class="token punctuation">;</span>
+   cin <span class="token operator">>></span> n<span class="token punctuation">;</span>
+   vl <span class="token function">a</span><span class="token punctuation">(</span>n<span class="token punctuation">)</span><span class="token punctuation">;</span>
+   <span class="token function">foreach</span><span class="token punctuation">(</span>x<span class="token punctuation">,</span> a<span class="token punctuation">)</span> cin <span class="token operator">>></span> x<span class="token punctuation">;</span>
+   cout <span class="token operator">&lt;&lt;</span> <span class="token function">solve</span><span class="token punctuation">(</span>n<span class="token punctuation">,</span> a<span class="token punctuation">)</span> <span class="token operator">&lt;&lt;</span> <span class="token string">"\n"</span><span class="token punctuation">;</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">endif</span></span>
+<span class="token punctuation">}</span>
+</code></pre>
+</div>
 
     <div class="filename">
         <h2 id="hash.sh">hash.sh</h2>
