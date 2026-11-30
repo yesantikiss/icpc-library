@@ -1,4 +1,4 @@
-静的な非負整数列 $a$ ($n$ 要素, 最大値 $< 2^B$) で, 区間 $[l, r)$ の $k$ 番目に小さい値と $x$ 未満の個数を $O(B)$ で求める. 構築 $O(nB)$, メモリ $4nB$ バイト ($n = 2 \cdot 10^5, B = 30$ で約 24MB). 負の値はずらして入れる.
+静的な整数列 $a$ ($n$ 要素, 値は $0$ 以上 $2^B$ 未満) で, 区間 $[l, r)$ の $k$ 番目に小さい値と $x$ 未満の個数を $O(B)$ で求める. 構築 $O(nB)$, メモリ $4nB$ バイト ($n = 2 \cdot 10^5, B = 30$ で約 24MB). 負の値はずらして入れる. $B = 60$ にするとメモリも倍.
 
 - 上の bit から 1 段ずつ, 今の列を「bit が 0 のもの → 1 のもの」の順に安定に並べ替えて次の段へ渡す
 - 各段で持つのは $c_b[i]$ = 先頭 $i$ 個のうち bit が 0 の個数だけ. $z = c_b[n]$ が 0 側の個数 (1 側の始まり)
@@ -9,9 +9,9 @@
 
 ```cpp
 struct WaveletMatrix {
-   ll B;
+   static constexpr ll B = 30;  // 値は 0 以上 2^B 未満
    vv<int> c;  // c[b][i]: 段 b で先頭 i 個のうち bit b が 0 の個数
-   WaveletMatrix(vl a) : B(__lg(max(*max_element(ALL(a)), 1LL)) + 1), c(B) {
+   WaveletMatrix(vl a) : c(B) {
       rrep(b, B) {
          auto& s = c[b];
          s.assign(ssize(a) + 1, 0);
