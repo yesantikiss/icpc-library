@@ -193,6 +193,18 @@ def main():
         if len(head) >= 40:
             break
     pos = S.find(head)
+    # 先頭が .md だと head はファイル名だけになり目次に当たるので,
+    # md5 を含む最初のコードの位置から逆向きに探す
+    anchor = ""
+    for k, t, _ in items:
+        if k == "strict" and (anchor or "md5" in t):
+            anchor += norm(t)
+            if len(anchor) >= 40:
+                break
+        elif anchor:
+            break
+    if anchor and S.find(anchor) >= 0:
+        pos = S.rfind(head, 0, S.find(anchor) + 1)
     if pos < 0:
         print(f"error: PDF の中に本文の先頭 {head!r} が見つかりません")
         return 1
@@ -214,11 +226,16 @@ def main():
             groups[-1][1][-1] += t
 
     def next_strict(i):
+        # ファイル名だけだと .md 本文中の同じ文字列に当たるので, md5 などを含めて 40 文字ほど使う
         for k, lines, _ in groups[i + 1:]:
             if k == "strict":
+                n = ""
                 for line in lines:
-                    if norm(line):
-                        return norm(line)
+                    n += norm(line)
+                    if len(n) >= 40:
+                        break
+                if n:
+                    return n
         return None
 
     for i, (kind, lines, f) in enumerate(groups):
