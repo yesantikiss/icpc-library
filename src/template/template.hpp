@@ -41,10 +41,5 @@ int main() {
    }
    cerr << "ok\n";
 #else
-   ll n;
-   cin >> n;
-   vl a(n);
-   foreach(x, a) cin >> x;
-   cout << solve(n, a) << "\n";
 #endif
 }
