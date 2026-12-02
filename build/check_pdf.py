@@ -226,11 +226,16 @@ def main():
             groups[-1][1][-1] += t
 
     def next_strict(i):
+        # ファイル名だけだと .md 本文中の同じ文字列に当たるので, md5 などを含めて 40 文字ほど使う
         for k, lines, _ in groups[i + 1:]:
             if k == "strict":
+                n = ""
                 for line in lines:
-                    if norm(line):
-                        return norm(line)
+                    n += norm(line)
+                    if len(n) >= 40:
+                        break
+                if n:
+                    return n
         return None
 
     for i, (kind, lines, f) in enumerate(groups):
