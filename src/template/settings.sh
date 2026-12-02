@@ -8,7 +8,7 @@ bd() {
    done
    g++ -std=gnu++20 -O2 -Wall $f ${1:-a}.cpp
 }
-# io: in.txt を a.out に流して結果を表示 (io B.txt で別の入力)
-io() { ./a.out < ${1:-in.txt}; }
+# io: in.txt を a.out に流して out.txt に書く. io term で画面に出す
+io() { if [ "$1" = term ]; then ./a.out < in.txt; else ./a.out < in.txt > out.txt; fi; }
 ulimit -s unlimited  # 深い再帰で落ちないように
 setxkbmap -option ctrl:nocaps  # Caps Lock を Ctrl に変更
