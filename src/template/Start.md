@@ -11,7 +11,7 @@
 
 問題を解くとき
 
-- サンプル: `in.txt` に貼って保存 → `bd A && io` で out.txt に出る. 画面に出すなら `io term`
+- サンプル: `in.txt` に貼って保存 → `bd A && io` で out.txt に出る
 - 落ちる・怪しいときは `bd A debug && io` (遅いので時間は見ない). 時間を見るときは `bd A && time io`
 - 入力と出力は main の `#else` と `#endif` の間に書く. 「0 で終わる複数ケース」なら `while(cin >> n && n)`
 - WA で詰まったら guchoku を書き, `bd A -DSTRESS && ./a.out`. 反例が出たらそれを手で追う. 乱数の作り方は問題に合わせて変える
