@@ -146,3 +146,8 @@ td, th {
     font-family: 'Roboto', 'M PLUS 1p';
     font-weight: 300;
 }
+
+/* 定理集 (theorem) は新しいページから始め，この章だけ単独で印刷できるようにする */
+h2.section#theorem {
+    break-before: page;
+}
