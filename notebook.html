@@ -283,6 +283,7 @@ mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
     <ol>
     <li><a href="#BinaryGCD.hpp">BinaryGCD.hpp</a></li>
     <li><a href="#Binomial.hpp">Binomial.hpp</a></li>
+    <li><a href="#CRT.hpp">CRT.hpp</a></li>
     <li><a href="#ExtGCD.hpp">ExtGCD.hpp</a></li>
     <li><a href="#Fraction.hpp">Fraction.hpp</a></li>
     <li><a href="#Int128.hpp">Int128.hpp</a></li>
@@ -1114,6 +1115,36 @@ ll fac<span class="token punctuation">[</span>MAX<span class="token punctuation"
 ll <span class="token function">COM</span><span class="token punctuation">(</span>ll n<span class="token punctuation">,</span> ll k<span class="token punctuation">)</span> <span class="token punctuation">{</span>
    <span class="token keyword">if</span><span class="token punctuation">(</span>n <span class="token operator">&lt;</span> <span class="token number">0</span> <span class="token operator">||</span> k <span class="token operator">&lt;</span> <span class="token number">0</span> <span class="token operator">||</span> n <span class="token operator">&lt;</span> k<span class="token punctuation">)</span> <span class="token keyword">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
    <span class="token keyword">return</span> fac<span class="token punctuation">[</span>n<span class="token punctuation">]</span> <span class="token operator">*</span> <span class="token punctuation">(</span>finv<span class="token punctuation">[</span>k<span class="token punctuation">]</span> <span class="token operator">*</span> finv<span class="token punctuation">[</span>n <span class="token operator">-</span> k<span class="token punctuation">]</span> <span class="token operator">%</span> MOD<span class="token punctuation">)</span> <span class="token operator">%</span> MOD<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre>
+</div>
+
+    <div class="filename">
+        <h2 id="CRT.hpp">CRT.hpp</h2>
+        md5: 8b46af
+
+    </div>
+    <div class="content content-hpp">
+    <pre><code><span class="token comment">// 中国剰余定理. 要 ExtGCD.hpp</span>
+<span class="token comment">// x ≡ r1 (mod m1), x ≡ r2 (mod m2) の解を {x, lcm(m1, m2)} で返す (0 &lt;= x &lt; lcm)</span>
+<span class="token comment">// 解なしなら {0, -1}. m は互いに素でなくてよい. m >= 1, lcm が ll に収まること</span>
+pair<span class="token operator">&lt;</span>ll<span class="token punctuation">,</span> ll<span class="token operator">></span> <span class="token function">crt</span><span class="token punctuation">(</span>ll r1<span class="token punctuation">,</span> ll m1<span class="token punctuation">,</span> ll r2<span class="token punctuation">,</span> ll m2<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+   <span class="token keyword">if</span><span class="token punctuation">(</span><span class="token punctuation">(</span>r1 <span class="token operator">%=</span> m1<span class="token punctuation">)</span> <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span> r1 <span class="token operator">+=</span> m1<span class="token punctuation">;</span>
+   <span class="token keyword">if</span><span class="token punctuation">(</span><span class="token punctuation">(</span>r2 <span class="token operator">%=</span> m2<span class="token punctuation">)</span> <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span> r2 <span class="token operator">+=</span> m2<span class="token punctuation">;</span>
+   ll p<span class="token punctuation">,</span> q<span class="token punctuation">,</span> d <span class="token operator">=</span> <span class="token function">extgcd</span><span class="token punctuation">(</span>m1<span class="token punctuation">,</span> m2<span class="token punctuation">,</span> p<span class="token punctuation">,</span> q<span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment">// p m1 + q m2 = d</span>
+   <span class="token keyword">if</span><span class="token punctuation">(</span><span class="token punctuation">(</span>r2 <span class="token operator">-</span> r1<span class="token punctuation">)</span> <span class="token operator">%</span> d<span class="token punctuation">)</span> <span class="token keyword">return</span> <span class="token punctuation">{</span><span class="token number">0</span><span class="token punctuation">,</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+   ll k <span class="token operator">=</span> m2 <span class="token operator">/</span> d<span class="token punctuation">,</span> t <span class="token operator">=</span> <span class="token punctuation">(</span>__int128<span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token punctuation">(</span>r2 <span class="token operator">-</span> r1<span class="token punctuation">)</span> <span class="token operator">/</span> d<span class="token punctuation">)</span> <span class="token operator">*</span> p <span class="token operator">%</span> k<span class="token punctuation">;</span>
+   <span class="token keyword">if</span><span class="token punctuation">(</span>t <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span> t <span class="token operator">+=</span> k<span class="token punctuation">;</span>
+   <span class="token keyword">return</span> <span class="token punctuation">{</span>r1 <span class="token operator">+</span> m1 <span class="token operator">*</span> t<span class="token punctuation">,</span> m1 <span class="token operator">*</span> k<span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+<span class="token comment">// 複数の式. 空なら {0, 1}</span>
+pair<span class="token operator">&lt;</span>ll<span class="token punctuation">,</span> ll<span class="token operator">></span> <span class="token function">crt</span><span class="token punctuation">(</span><span class="token keyword">const</span> vl<span class="token operator">&amp;</span> r<span class="token punctuation">,</span> <span class="token keyword">const</span> vl<span class="token operator">&amp;</span> m<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+   ll x <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">,</span> M <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>
+   <span class="token function">rep</span><span class="token punctuation">(</span>i<span class="token punctuation">,</span> <span class="token function">ssize</span><span class="token punctuation">(</span>r<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+      <span class="token function">tie</span><span class="token punctuation">(</span>x<span class="token punctuation">,</span> M<span class="token punctuation">)</span> <span class="token operator">=</span> <span class="token function">crt</span><span class="token punctuation">(</span>x<span class="token punctuation">,</span> M<span class="token punctuation">,</span> r<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">,</span> m<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+      <span class="token keyword">if</span><span class="token punctuation">(</span>M <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token keyword">return</span> <span class="token punctuation">{</span><span class="token number">0</span><span class="token punctuation">,</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+   <span class="token punctuation">}</span>
+   <span class="token keyword">return</span> <span class="token punctuation">{</span>x<span class="token punctuation">,</span> M<span class="token punctuation">}</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span>
 </code></pre>
 </div>
