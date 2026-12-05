@@ -373,15 +373,15 @@ mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
 <li>(2) <code>codium ~/.bashrc</code> を開き, 末尾に settings.sh を打って保存. <code>source ~/.bashrc</code></li>
 <li>(3) <code>mkdir ~/w &amp;&amp; cd ~/w &amp;&amp; touch in.txt out.txt &amp;&amp; codium .</code> で作業フォルダを開く. in.txt と out.txt は Ctrl + \ で画面を分けて横に並べる (out.txt は書き換わると自動で更新される)</li>
 <li>(4) template.hpp を <code>a.cpp</code> に打つ. <code>hash.sh</code> も打ち, <code>sh hash.sh &lt; a.cpp</code> の結果が見出しの md5 と一致するか確かめる (ずれたら打ち間違い)</li>
-<li>(5) 動作確認. <code>bd a debug &amp;&amp; ./a.out</code> が何も出さずに終わり, <code>bd a -DSTRESS &amp;&amp; ./a.out</code> が <code>ok</code> を出せば OK</li>
+<li>(5) 動作確認. <code>bd a.cpp &amp;&amp; ./a.out</code> が何も出さずに終わり, <code>g++ -std=gnu++20 -O2 -DSTRESS a.cpp &amp;&amp; ./a.out</code> が <code>ok</code> を出せば OK</li>
 <li>(6) 問題ごとにコピー: <code>for c in {A..M}; do cp a.cpp $c.cpp; done</code></li>
 </ul>
 <p>問題を解くとき</p>
 <ul>
-<li>サンプル: <code>in.txt</code> に貼って保存 → <code>bd A &amp;&amp; io</code> で out.txt に出る</li>
-<li>落ちる・怪しいときは <code>bd A debug &amp;&amp; io</code> (遅いので時間は見ない). 時間を見るときは <code>bd A &amp;&amp; time io</code></li>
+<li>サンプル: <code>in.txt</code> に貼って保存 → <code>bd A.cpp &amp;&amp; io</code> で out.txt に出る</li>
+<li>時間を見るときは <code>time io</code></li>
 <li>入力と出力は main の <code>#else</code> と <code>#endif</code> の間に書く. 「0 で終わる複数ケース」なら <code>while(cin &gt;&gt; n &amp;&amp; n)</code></li>
-<li>WA で詰まったら guchoku を書き, <code>bd A -DSTRESS &amp;&amp; ./a.out</code>. 反例が出たらそれを手で追う. 乱数の作り方は問題に合わせて変える</li>
+<li>WA で詰まったら guchoku を書き, <code>g++ -std=gnu++20 -O2 -DSTRESS A.cpp &amp;&amp; ./a.out</code>. 反例が出たらそれを手で追う. 乱数の作り方は問題に合わせて変える</li>
 </ul>
 </div>
 
@@ -400,17 +400,8 @@ g++ <span class="token parameter variable">-dD</span> <span class="token paramet
     </div>
     <div class="content content-sh">
     <pre><code><span class="token comment"># ~/.bashrc の末尾に打つ. ジャッジは g++ -x c++ -g -O2 -std=gnu++20 -static</span>
-<span class="token comment"># bd A: A.cpp をビルドして a.out を作る. bd A debug で sanitizer つき, bd A -DSTRESS も可</span>
-<span class="token function-name function">bd</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-   <span class="token assign-left variable">f</span><span class="token operator">=</span>
-   <span class="token keyword">for</span> <span class="token for-or-select variable">x</span> <span class="token keyword">in</span> <span class="token string">"<span class="token variable">${@<span class="token operator">:</span>2}</span>"</span><span class="token punctuation">;</span> <span class="token keyword">do</span>
-      <span class="token punctuation">[</span> <span class="token string">"<span class="token variable">$x</span>"</span> <span class="token operator">=</span> debug <span class="token punctuation">]</span> <span class="token operator">&amp;&amp;</span> <span class="token assign-left variable">x</span><span class="token operator">=</span><span class="token string">"-g -D_GLIBCXX_DEBUG -fsanitize=address,undefined"</span>
-      <span class="token assign-left variable">f</span><span class="token operator">=</span><span class="token string">"<span class="token variable">$f</span> <span class="token variable">$x</span>"</span>
-   <span class="token keyword">done</span>
-   g++ <span class="token parameter variable">-std</span><span class="token operator">=</span>gnu++20 <span class="token parameter variable">-O2</span> <span class="token parameter variable">-Wall</span> <span class="token variable">$f</span> <span class="token variable">${1<span class="token operator">:-</span>a}</span>.cpp
-<span class="token punctuation">}</span>
-<span class="token comment"># io: in.txt を a.out に流して out.txt に書く</span>
-<span class="token function-name function">io</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> ./a.out <span class="token operator">&lt;</span> in.txt <span class="token operator">></span> out.txt<span class="token punctuation">;</span> <span class="token punctuation">}</span>
+<span class="token builtin class-name">alias</span> <span class="token assign-left variable">bd</span><span class="token operator">=</span><span class="token string">'compileg++'</span>  <span class="token comment"># 運営提供のコンパイル (使い方は別紙)</span>
+<span class="token builtin class-name">alias</span> <span class="token assign-left variable">io</span><span class="token operator">=</span><span class="token string">'./a.out &lt; in.txt > out.txt'</span>
 <span class="token builtin class-name">ulimit</span> <span class="token parameter variable">-s</span> unlimited  <span class="token comment"># 深い再帰で落ちないように</span>
 setxkbmap <span class="token parameter variable">-option</span> ctrl:nocaps  <span class="token comment"># Caps Lock を Ctrl に変更</span>
 </code></pre>
